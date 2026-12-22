@@ -1,112 +1,26 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
-
-export default function TabTwoScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
-  );
+import { StyleSheet, Text, View } from "react-native";
+const items = [
+  { title: "A place to talk", description: "Share what is on your mind in a calm, non-judgemental space.", symbol: "♡" },
+  { title: "Gentle breathing", description: "A future guided breathing space for moments when you need to slow down.", symbol: "◌" },
+  { title: "Daily reflections", description: "A future journaling feature to help you notice how you are feeling.", symbol: "✎" },
+];
+export default function ExploreScreen() {
+  return <View style={styles.screen}>
+    <Text style={styles.eyebrow}>AIRI COMPANION</Text>
+    <Text style={styles.title}>A little more space</Text>
+    <Text style={styles.subtitle}>Small tools to support reflection and emotional wellbeing.</Text>
+    {items.map((item) => <View key={item.title} style={styles.card}>
+      <View style={styles.symbolWrap}><Text style={styles.symbol}>{item.symbol}</Text></View>
+      <View style={styles.copy}><Text style={styles.cardTitle}>{item.title}</Text><Text style={styles.cardDescription}>{item.description}</Text></View>
+    </View>)}
+    <Text style={styles.note}>These are product directions, not active tools yet. AIRI does not provide medical advice or replace professional support.</Text>
+  </View>;
 }
-
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
-  },
+  screen: { flex: 1, backgroundColor: "#100e16", padding: 22, paddingTop: 62 }, eyebrow: { color: "#ad91d1", letterSpacing: 1.8, fontWeight: "700", fontSize: 10 },
+  title: { color: "#f8f2ff", fontSize: 28, fontWeight: "700", marginTop: 9 }, subtitle: { color: "#b5acbf", fontSize: 14, lineHeight: 21, marginTop: 7, marginBottom: 22 },
+  card: { flexDirection: "row", alignItems: "center", backgroundColor: "#211d29", borderColor: "#332a3f", borderWidth: 1, borderRadius: 18, padding: 16, marginBottom: 12 },
+  symbolWrap: { width: 42, height: 42, borderRadius: 14, backgroundColor: "#382c48", alignItems: "center", justifyContent: "center", marginRight: 13 }, symbol: { color: "#e5d5f7", fontSize: 22 },
+  copy: { flex: 1 }, cardTitle: { color: "#f5effb", fontSize: 15, fontWeight: "700" }, cardDescription: { color: "#aaa0b9", fontSize: 12, lineHeight: 18, marginTop: 4 },
+  note: { color: "#786f83", fontSize: 11, lineHeight: 17, marginTop: 12 },
 });
